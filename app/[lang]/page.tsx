@@ -21,7 +21,7 @@ const LANG_LINKS = { en: '/en', ar: '/ar', ur: '/ur', 'x-default': '/en' };
 const BANNERS: Record<Locale, string> = {
   en: '/hisaab-banner.webp',
   ar: '/hisaab-banner-ar.webp',
-  ur: '/hisaab-banner-ur.webp',
+  ur: '/hisaab-banner-ur-v2.webp',
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
