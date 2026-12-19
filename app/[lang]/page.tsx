@@ -4,13 +4,14 @@
 // Shared admin switch (siteSettings/taxCalculator.isPublic):
 //   hidden → visitors see "Coming soon", admins see the calculator with the admin bar.
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import TaxCalculatorClient from '@/components/tax/TaxCalculatorClient';
-import AdminLogin from '@/components/AdminLogin';
+import { SiteHeader, SiteFooter } from '@/components/site/SiteChrome';
 import { LOCALES, hasLocale, getDictionary, type Locale } from '@/lib/i18n';
 import { isCalculatorPublic, SITE_URL } from '@/lib/visibility';
+import { getGuide } from '@/lib/guide';
 import styles from './hisaab.module.css';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -52,43 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Logo() {
-  return (
-    <span className={styles.logo} dir="ltr">
-      <span className={styles.logoMark} aria-hidden="true">
-        ح
-      </span>
-      <span className={styles.logoText}>
-        Hisaab<b>KSA</b>
-      </span>
-    </span>
-  );
-}
-
-function LanguageSwitcher({ current }: { current: Locale }) {
-  return (
-    <nav className={styles.langs} aria-label="Language">
-      {LOCALES.map((l) => (
-        <Link
-          key={l}
-          href={`/${l}`}
-          hrefLang={l}
-          lang={l}
-          aria-current={l === current ? 'page' : undefined}
-        >
-          {getDictionary(l).langName}
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
 export default async function Home({ params }: Props) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const isPublic = await isCalculatorPublic();
-  const [byBefore, byAfter] = dict.site.footerBy.split('{link}');
+  const guide = getGuide(lang);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -140,17 +110,7 @@ export default async function Home({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       )}
 
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <Link href={`/${lang}`} aria-label="Hisaab KSA">
-            <Logo />
-          </Link>
-          <div className={styles.headerRight}>
-            <span className={styles.headerTag}>{dict.site.headerTag}</span>
-            <LanguageSwitcher current={lang} />
-          </div>
-        </div>
-      </header>
+      <SiteHeader lang={lang} path="" active="calculator" />
 
       {/* Hero banner in the page's language */}
       <div className={styles.banner}>
@@ -166,22 +126,19 @@ export default async function Home({ params }: Props) {
 
       <TaxCalculatorClient calc={dict.calc} faq={dict.faq} initialPublic={isPublic} hiddenFallback={comingSoon} />
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <Logo />
-          <p>{dict.site.footerText}</p>
-          <p className={styles.footerBy}>
-            {byBefore}
-            <a href="https://www.myksaconnect.com" rel="noopener">
-              MYKSA Connect
-            </a>
-            {byAfter}
-          </p>
-          <div className={styles.footerAdmin}>
-            <AdminLogin />
-          </div>
-        </div>
-      </footer>
+      {/* Promo: Business Setup Guide */}
+      <Link href={`/${lang}/guide`} className={styles.guidePromo}>
+        <span className={styles.guidePromoIcon} aria-hidden="true">
+          📘
+        </span>
+        <span>
+          <strong>{guide.hub.title}</strong>
+          <span>{guide.hub.intro}</span>
+          <em>{guide.ui.readGuide} →</em>
+        </span>
+      </Link>
+
+      <SiteFooter lang={lang} />
     </div>
   );
 }

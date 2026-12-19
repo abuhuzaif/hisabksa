@@ -1,0 +1,16 @@
+/* Destination: components/pwa/pwa.module.css */
+.bar { position: fixed; z-index: 50; inset-inline: 12px; bottom: 12px; max-width: 560px; margin-inline: auto;
+  display: flex; align-items: center; gap: 12px; background: #003b2e; color: #e3f2ed; border-radius: 16px;
+  padding: 12px 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); border-top: 3px solid #f6b91f;
+  animation: up .35s ease-out; }
+@keyframes up { from { transform: translateY(120%); opacity: 0; } to { transform: none; opacity: 1; } }
+.icon { border-radius: 10px; flex: 0 0 auto; }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.text strong { color: #fff; font-size: 15px; }
+.text span { font-size: 13px; line-height: 1.5; }
+.actions { display: flex; flex-direction: column; gap: 6px; }
+.install { background: #f6b91f; color: #2b1f00; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit;
+  font-weight: 900; font-size: 14px; cursor: pointer; }
+.later { background: transparent; color: #cfe5dd; border: 0; font: inherit; font-size: 12px; cursor: pointer;
+  text-decoration: underline; }
+@media print { .bar { display: none; } }

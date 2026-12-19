@@ -58,3 +58,14 @@
   text-decoration: none; line-height: 1.3; }
 .langs a[aria-current="page"] { background: #005744; color: #fff; }
 .headerRight { display: flex; align-items: center; gap: 10px; }
+
+/* Promo box linking to the Business Setup Guide */
+.guidePromo { width: calc(100% - 32px); max-width: 1068px; margin: 8px auto 28px; display: flex; gap: 14px;
+  align-items: flex-start; text-decoration: none; background: #fff8e1; border: 2px solid #f6b91f;
+  border-radius: 16px; padding: 18px; color: #3b2f00; box-shadow: 0 8px 22px rgba(0, 59, 46, .08); }
+.guidePromo:hover { background: #fff2c6; }
+.guidePromoIcon { font-size: 34px; line-height: 1; }
+.guidePromo strong { display: block; font-size: 19px; color: #003b2e; margin-bottom: 4px; }
+.guidePromo span span { display: block; font-size: 16px; line-height: 1.7; }
+.guidePromo em { display: inline-block; margin-top: 8px; font-style: normal; font-weight: 800; color: #005744; font-size: 16px; }
+@media (max-width: 520px) { .guidePromo { width: calc(100% - 20px); padding: 14px; } }

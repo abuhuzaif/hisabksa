@@ -1,8 +1,9 @@
 // Destination: app/[lang]/layout.tsx
 // Root layout for all three languages: /en, /ar, /ur.
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, hasLocale, getDictionary } from '@/lib/i18n';
+import PwaSetup from '@/components/pwa/PwaSetup';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -12,8 +13,19 @@ export function generateStaticParams() {
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hisaabksa.com'),
   applicationName: 'Hisaab KSA',
-  icons: { icon: '/icon.svg' },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/icons/apple-touch-icon.png',
+  },
+  // iPhone "Add to Home Screen": open full-screen like an app
+  appleWebApp: { capable: true, title: 'Hisaab KSA', statusBarStyle: 'default' },
 };
+
+// Browser bar colour on Android / installed app
+export const viewport: Viewport = { themeColor: '#005744' };
 
 const siteSchema = {
   '@context': 'https://schema.org',
@@ -72,7 +84,10 @@ export default async function RootLayout({
         )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PwaSetup lang={lang} />
+      </body>
     </html>
   );
 }

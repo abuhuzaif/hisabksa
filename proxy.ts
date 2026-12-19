@@ -1,5 +1,5 @@
 // Destination: proxy.ts  (project root, next to package.json)
-// Visiting hisaabksa.com/ sends people to their language:
+// Visiting hisaabksa.com/ (or /guide, /guide/<topic>) sends people to their language:
 //   browser in Arabic → /ar,  in Urdu → /ur,  anything else → /en
 import { NextResponse, type NextRequest } from 'next/server';
 
@@ -22,9 +22,11 @@ function pickLanguage(acceptLanguage: string | null): 'en' | 'ar' | 'ur' {
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
-  url.pathname = `/${pickLanguage(request.headers.get('accept-language'))}`;
+  const lang = pickLanguage(request.headers.get('accept-language'));
+  const path = request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname;
+  url.pathname = `/${lang}${path}`;
   return NextResponse.redirect(url, 307);
 }
 
-// Only the bare home page "/" — every other URL already has its language.
-export const config = { matcher: ['/'] };
+// Only URLs without a language. Every other URL already has its language.
+export const config = { matcher: ['/', '/guide', '/guide/:slug'] };
