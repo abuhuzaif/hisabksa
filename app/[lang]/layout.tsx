@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, hasLocale, getDictionary } from '@/lib/i18n';
 import PwaSetup from '@/components/pwa/PwaSetup';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -87,6 +88,7 @@ export default async function RootLayout({
       <body>
         {children}
         <PwaSetup lang={lang} />
+        <GoogleAnalytics lang={lang} />
       </body>
     </html>
   );
