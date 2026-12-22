@@ -84,3 +84,30 @@
 
 /* Money amounts: keep numbers and currency together, readable in RTL too */
 .amount { white-space: nowrap; unicode-bidi: isolate; }
+
+/* Calculator framed as a tool (header bar + framed body) */
+.tool { margin: 0 0 20px; border: 2px solid #005744; border-radius: 18px; overflow: hidden; background: #f3f8f6;
+  box-shadow: 0 14px 34px rgba(0, 59, 46, .14); }
+.toolBar { display: flex; align-items: center; gap: 14px; padding: 16px 20px; color: #fff;
+  background: linear-gradient(135deg, #003b2e, #005744 60%, #0a7a60); border-bottom: 4px solid #f6b91f; }
+.toolIcon { width: 52px; height: 52px; flex: 0 0 auto; display: grid; place-items: center; font-size: 28px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); border-radius: 14px; }
+.toolHead { flex: 1; min-width: 0; }
+.toolHead h2 { margin: 0; font-size: 21px; color: #fff; line-height: 1.3; }
+.toolHead p { margin: 3px 0 0; font-size: 14px; color: #cfe9df; }
+.toolBadge { flex: 0 0 auto; background: #f6b91f; color: #2b1f00; font-size: 12px; font-weight: 900; letter-spacing: .4px;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.tool .grid { padding: 16px; margin-bottom: 0; }
+.tool .card { margin-bottom: 0; border-color: #d6e6e0; box-shadow: 0 4px 12px rgba(0, 59, 46, .06); }
+.tool .grid > .card:last-child { background: #fbfefc; border: 2px solid #b9ded3; }
+@media (max-width: 560px) {
+  .toolBar { padding: 14px; gap: 10px; flex-wrap: wrap; }
+  .toolIcon { width: 44px; height: 44px; font-size: 24px; }
+  .toolHead h2 { font-size: 18px; }
+  .tool .grid { padding: 10px; }
+}
+/* Keep cards inside the tool box on small screens (long select options / labels can't push them wider) */
+.tool .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tool .card { min-width: 0; }
+.tool select, .tool input { width: 100%; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 800px) { .tool .grid { grid-template-columns: minmax(0, 1fr); } }

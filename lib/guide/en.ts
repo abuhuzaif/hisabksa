@@ -90,6 +90,12 @@ export const guideEn: GuideContent = {
     roadmapIntro:
       'This is the usual order for a foreign-owned company. Each step has its own page with details.',
     topicsTitle: 'Guide topics',
+    promoBadge: 'NEW • Free guide',
+    promoTitle: 'Expatriates Business Setup Guide for Saudi Arabia',
+    promoText: 'Who can own a business, which documents you need, MISA, CR, Balady, ZATCA and your Iqama — explained in 13 simple steps.',
+    promoCta: 'Start the guide',
+    promoSteps: '13 steps • A to Z',
+    promoCalc: 'Or use the tax calculator below ↓',
   },
 
   roadmap: [

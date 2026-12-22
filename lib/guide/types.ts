@@ -99,6 +99,12 @@ export type GuideContent = {
     roadmapTitle: string;
     roadmapIntro: string;
     topicsTitle: string;
+    promoBadge: string;
+    promoTitle: string;
+    promoText: string;
+    promoCta: string;
+    promoSteps: string;
+    promoCalc: string;
   };
   roadmap: RoadmapStep[];
   topics: Record<string, GuideTopic>;
