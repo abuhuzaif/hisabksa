@@ -4,12 +4,12 @@
 //  • Build files (/_next/static), icons, banners: cache first (they never change once deployed).
 //  • Guide feed (/api/guide/*): fresh when possible, saved copy when offline.
 // Bump VERSION to clear old caches after a big change.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = `hisaab-pages-${VERSION}`;
 const ASSETS = `hisaab-assets-${VERSION}`;
 
 // Saved on install so the app works offline right after installing.
-const PRECACHE = ['/en', '/ar', '/ur', '/en/guide', '/ar/guide', '/ur/guide', '/manifest.webmanifest'];
+const PRECACHE = ['/en', '/ar', '/ur', '/en/guide', '/ar/guide', '/ur/guide', '/manifest.webmanifest', '/splash.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

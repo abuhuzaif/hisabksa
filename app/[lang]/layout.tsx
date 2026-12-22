@@ -4,7 +4,8 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LOCALES, hasLocale, getDictionary } from '@/lib/i18n';
 import PwaSetup from '@/components/pwa/PwaSetup';
-import GoogleAnalytics from '@/components/GoogleAnalytics';
+import AppSplash from '@/components/pwa/AppSplash';
+import { SPLASH_SCRIPT } from '@/components/pwa/splashScript';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -39,7 +40,7 @@ const siteSchema = {
       url: 'https://www.hisaabksa.com',
       logo: 'https://www.hisaabksa.com/icon.svg',
       description:
-        'Free A–Z business setup guide and tax calculator for expatriates and business owners in Saudi Arabia — MISA, CR, ZATCA steps plus VAT, Zakat and income tax estimates, in English, Arabic and Urdu.',
+        'Free business tax tools for expatriates and business owners in Saudi Arabia — VAT, Zakat and income tax estimates in English, Arabic and Urdu.',
       areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
       parentOrganization: { '@id': 'https://www.myksaconnect.com/#organization' },
     },
@@ -74,8 +75,10 @@ export default async function RootLayout({
   const fontHref = FONT_LINKS[lang];
 
   return (
-    <html lang={lang} dir={dict.dir}>
+    <html lang={lang} dir={dict.dir} suppressHydrationWarning>
       <head>
+        {/* Installed-app splash: decided before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
         {fontHref && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -86,9 +89,9 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       </head>
       <body>
+        <AppSplash lang={lang} />
         {children}
         <PwaSetup lang={lang} />
-        <GoogleAnalytics lang={lang} />
       </body>
     </html>
   );
