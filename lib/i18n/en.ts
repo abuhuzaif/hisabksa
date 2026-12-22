@@ -7,9 +7,9 @@ export const en = {
   ogLocale: 'en_SA',
 
   meta: {
-    title: 'Hisaab KSA — Tax Calculator & Expatriates Business Setup Guide for Saudi Arabia',
+    title: 'Hisaab KSA — Business Setup Guide & Tax Calculator for Expatriates in Saudi Arabia',
     description:
-      'Free for expatriates: calculate VAT (15%), Zakat (2.5%) and income tax (20%) by business type, plus an A–Z Expatriates Business Setup Guide for Saudi Arabia — MISA, CR, Balady, ZATCA, Iqama and documents. In English, Arabic and Urdu.',
+      'Free for expatriates: an A–Z Business Setup Guide for Saudi Arabia — MISA, CR, Balady, ZATCA, Iqama and documents — plus a tax calculator for VAT (15%), Zakat (2.5%) and income tax (20%) by business type. In English, Arabic and Urdu.',
     keywords: [
       'expatriates business setup guide Saudi Arabia',
       'how to start a business in Saudi Arabia as an expat',
@@ -42,13 +42,16 @@ export const en = {
       cta: 'Meanwhile, try our free expat tools on MYKSA Connect →',
     },
     footerText:
-      'Free business tax tools for Saudi Arabia. Estimates only — always confirm with a licensed accountant or ZATCA.',
+      'Free business setup guide and tax tools for Saudi Arabia. Estimates only — always confirm with a licensed accountant or ZATCA.',
     footerBy: 'A free tool by {link} — classifieds, restaurant menus & expat tools for Saudi Arabia.',
   },
 
   calc: {
     money: 'SAR {v}',
     heroTitle: 'Saudi Arabia Business Tax Calculator — VAT, Zakat & Income Tax',
+    toolTitle: 'Business Tax Calculator',
+    toolBadge: 'FREE TOOL',
+    toolHint: 'Enter your yearly figures — the result updates instantly.',
     heroText:
       'Estimate Income Tax, Zakat and VAT for a business in Saudi Arabia — built for expatriate investors and business owners.',
     warningLabel: '⚠ IMPORTANT:',

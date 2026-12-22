@@ -6,10 +6,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Hisaab KSA — Saudi Business Tax Calculator & Setup Guide',
+    name: 'Hisaab KSA — Business Setup Guide & Tax Calculator for Expatriates in Saudi Arabia',
     short_name: 'Hisaab KSA',
     description:
-      'Free VAT, Zakat and income tax calculator and A–Z business setup guide for Saudi Arabia — English, Arabic and Urdu.',
+      'Free A–Z business setup guide and VAT, Zakat & income tax calculator for expatriates in Saudi Arabia — English, Arabic and Urdu.',
     start_url: '/?source=pwa',
     scope: '/',
     display: 'standalone',
@@ -25,8 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [
-      { name: 'Tax Calculator', short_name: 'Calculator', url: '/?source=pwa-shortcut', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
       { name: 'Business Setup Guide', short_name: 'Guide', url: '/guide?source=pwa-shortcut', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+      { name: 'Tax Calculator', short_name: 'Calculator', url: '/?source=pwa-shortcut', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
     ],
   };
 }

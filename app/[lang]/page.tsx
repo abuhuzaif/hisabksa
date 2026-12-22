@@ -1,6 +1,6 @@
 // Destination: app/[lang]/page.tsx
 // Home page of www.hisaabksa.com in each language (/en, /ar, /ur).
-// The page *is* the Saudi Arabia Business Tax Calculator.
+// Business Setup Guide first (right under the banner), then the Tax Calculator.
 // Shared admin switch (siteSettings/taxCalculator.isPublic):
 //   hidden → visitors see "Coming soon", admins see the calculator with the admin bar.
 import type { Metadata } from 'next';
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Hisaab KSA',
       locale: dict.ogLocale,
       alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => getDictionary(l).ogLocale),
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Hisaab KSA — Tax Calculator & Expatriates Business Setup Guide for Saudi Arabia' }],
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Hisaab KSA — Business Setup Guide & Tax Calculator for Expatriates in Saudi Arabia' }],
     },
     twitter: { card: 'summary_large_image', images: ['/og-image.png'], title: dict.meta.title, description: dict.meta.description },
   };
@@ -125,19 +125,42 @@ export default async function Home({ params }: Props) {
         />
       </div>
 
-      <TaxCalculatorClient calc={dict.calc} faq={dict.faq} initialPublic={isPublic} hiddenFallback={comingSoon} />
+      {/* Business Setup Guide — main feature, right under the banner */}
+      <section className={styles.guideHero} aria-labelledby="guide-hero-title">
+        <div className={styles.guideHeroText}>
+          <span className={styles.guideHeroBadge}>{guide.hub.promoBadge}</span>
+          <h2 id="guide-hero-title">{guide.hub.promoTitle}</h2>
+          <p>{guide.hub.promoText}</p>
+          <ol className={styles.guideHeroSteps}>
+            {guide.roadmap.slice(0, 6).map((step, i) => (
+              <li key={step.title}>
+                <Link href={step.slug ? `/${lang}/guide/${step.slug}` : `/${lang}/guide`}>
+                  <b>{i + 1}</b> {step.title}
+                </Link>
+              </li>
+            ))}
+            <li className={styles.guideHeroMore}>
+              <Link href={`/${lang}/guide`}>+{guide.roadmap.length - 6}</Link>
+            </li>
+          </ol>
+          <div className={styles.guideHeroActions}>
+            <Link href={`/${lang}/guide`} className={styles.guideHeroCta}>
+              📘 {guide.hub.promoCta} {lang === 'en' ? '→' : '←'}
+            </Link>
+            <a href="#calculator" className={styles.guideHeroCalc}>
+              {guide.hub.promoCalc}
+            </a>
+          </div>
+        </div>
+        <Link href={`/${lang}/guide`} className={styles.guideHeroArt} aria-hidden="true" tabIndex={-1}>
+          <span className={styles.guideHeroBook}>📘</span>
+          <span className={styles.guideHeroCount}>{guide.hub.promoSteps}</span>
+        </Link>
+      </section>
 
-      {/* Promo: Business Setup Guide */}
-      <Link href={`/${lang}/guide`} className={styles.guidePromo}>
-        <span className={styles.guidePromoIcon} aria-hidden="true">
-          📘
-        </span>
-        <span>
-          <strong>{guide.hub.title}</strong>
-          <span>{guide.hub.intro}</span>
-          <em>{guide.ui.readGuide} →</em>
-        </span>
-      </Link>
+      <div id="calculator" className={styles.calcAnchor}>
+        <TaxCalculatorClient calc={dict.calc} faq={dict.faq} initialPublic={isPublic} hiddenFallback={comingSoon} />
+      </div>
 
       <SiteFooter lang={lang} />
     </div>

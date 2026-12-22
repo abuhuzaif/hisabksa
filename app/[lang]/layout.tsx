@@ -39,7 +39,7 @@ const siteSchema = {
       url: 'https://www.hisaabksa.com',
       logo: 'https://www.hisaabksa.com/icon.svg',
       description:
-        'Free business tax tools for expatriates and business owners in Saudi Arabia — VAT, Zakat and income tax estimates in English, Arabic and Urdu.',
+        'Free A–Z business setup guide and tax calculator for expatriates and business owners in Saudi Arabia — MISA, CR, ZATCA steps plus VAT, Zakat and income tax estimates, in English, Arabic and Urdu.',
       areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
       parentOrganization: { '@id': 'https://www.myksaconnect.com/#organization' },
     },
