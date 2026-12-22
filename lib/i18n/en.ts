@@ -7,10 +7,14 @@ export const en = {
   ogLocale: 'en_SA',
 
   meta: {
-    title: 'Hisaab KSA — Saudi Arabia Business Tax Calculator (VAT, Zakat & Income Tax)',
+    title: 'Hisaab KSA — Tax Calculator & Expatriates Business Setup Guide for Saudi Arabia',
     description:
-      'Free Saudi Arabia business tax calculator for expatriates: estimate 20% income tax, 2.5% Zakat and 15% VAT by business type — restaurant, grocery, trading, transport, export and pharmacy. ZATCA VAT thresholds, MISA steps and FAQs.',
+      'Free for expatriates: calculate VAT (15%), Zakat (2.5%) and income tax (20%) by business type, plus an A–Z Expatriates Business Setup Guide for Saudi Arabia — MISA, CR, Balady, ZATCA, Iqama and documents. In English, Arabic and Urdu.',
     keywords: [
+      'expatriates business setup guide Saudi Arabia',
+      'how to start a business in Saudi Arabia as an expat',
+      'MISA registration documents',
+      'Saudi CR commercial registration',
       'Hisaab KSA',
       'Saudi Arabia business tax calculator',
       'KSA VAT calculator',

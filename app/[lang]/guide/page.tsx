@@ -32,8 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Hisaab KSA',
       locale: getDictionary(lang).ogLocale,
       alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => getDictionary(l).ogLocale),
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Hisaab KSA — Tax Calculator & Expatriates Business Setup Guide for Saudi Arabia' }],
     },
-    twitter: { card: 'summary', title: g.hub.metaTitle, description: g.hub.metaDescription },
+    twitter: { card: 'summary_large_image', images: ['/og-image.png'], title: g.hub.metaTitle, description: g.hub.metaDescription },
   };
 }
 
